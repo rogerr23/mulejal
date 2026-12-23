@@ -2,7 +2,7 @@
 
 **Fase atual: 0 (Base do projeto)**
 
-Cada fase termina com algo que dá para rodar e mostrar. ✍️ marca o que eu escrevo, porque é onde está o aprendizado e o que uma entrevista vai cobrar.
+Cada fase termina com algo que dá para rodar e mostrar.
 
 ```
 0 Base → 1 Banco → 2 Gerador → 3 Kafka → 4 Detector → 5 Avaliação → 6 API → 7 Front → 8 Fechamento
@@ -41,8 +41,6 @@ frontend/
 docs/
 ```
 
-**Sei explicar:** por que o gerador, o consumer e o detector são módulos separados?
-
 ---
 
 ## Fase 1: Modelo de dados
@@ -51,10 +49,8 @@ docs/
 
 - [x] Fechar as decisões abertas do `docs/modelo-de-dados.md` (feito na fase 0)
 - [ ] Modelos SQLAlchemy e primeira migration do Alembic
-- [ ] ✍️ Teste: inserir o mesmo `end_to_end_id` duas vezes resulta em uma linha
-- [ ] ✍️ Revisar o ADR 0001 (idempotência) e aceitar ou mudar
-
-**Sei explicar:** por que centavos em inteiro? Por que a constraint fica no banco, e não num `if` no código?
+- [ ] Teste: inserir o mesmo `end_to_end_id` duas vezes resulta em uma linha
+- [ ] Revisar o ADR 0001 (idempotência) e aceitar ou mudar
 
 ---
 
@@ -65,12 +61,10 @@ docs/
 - [ ] Clientes e contas, com CPF em HMAC
 - [ ] Transações normais entre contas
 - [ ] Casos legítimos que **parecem** fraude (lojista, folha de pagamento)
-- [ ] ✍️ Plantar uma rede: fan-in → fan-out
+- [ ] Plantar uma rede: fan-in → fan-out
 - [ ] Plantar cadeias em camadas e contas recém-abertas
 - [ ] Gravar o `ground_truth`
-- [ ] ✍️ Teste: mesma seed gera exatamente a mesma saída
-
-**Sei explicar:** o que é uma conta laranja e como o dinheiro anda por ela? Por que o gerador precisa de casos legítimos difíceis?
+- [ ] Teste: mesma seed gera exatamente a mesma saída
 
 ---
 
@@ -81,12 +75,10 @@ docs/
 - [ ] Redpanda no `docker-compose.yml`
 - [ ] Comando de carga: grava clientes, contas e `ground_truth` no Postgres, antes de publicar
 - [ ] Publicar as transações do arquivo em `mulejal.pix.transactions`, com a conta pagadora como chave
-- [ ] ✍️ Consumer: gravar no Postgres e só depois confirmar o offset
+- [ ] Consumer: gravar no Postgres e só depois confirmar o offset
 - [ ] Definir o que acontece com uma mensagem inválida
 - [ ] Logs em JSON com dados mascarados
-- [ ] ✍️ Teste: derrubar o consumer entre o commit no banco e o do offset, e conferir que nada duplica
-
-**Sei explicar:** o que é at-least-once? O que acontece se eu confirmar o offset antes de gravar? O que a chave da mensagem garante, e o que ela não garante?
+- [ ] Teste: derrubar o consumer entre o commit no banco e o do offset, e conferir que nada duplica
 
 ---
 
@@ -96,13 +88,11 @@ docs/
 
 - [ ] Fechar as decisões abertas do `docs/detector.md`
 - [ ] Ler as transações da janela e montar o grafo
-- [ ] ✍️ Uma função pura por sinal, cada uma com teste
-- [ ] ✍️ Calcular o score e comparar com o limiar
+- [ ] Uma função pura por sinal, cada uma com teste
+- [ ] Calcular o score e comparar com o limiar
 - [ ] Gravar o alerta, os sinais e as contas da rede
 - [ ] Teste que falha se o detector tocar no `ground_truth`
-- [ ] ✍️ Escrever o ADR 0002 (lote em janela × evento)
-
-**Sei explicar:** por que grafo, e não só SQL? O que eu perco por analisar em lote?
+- [ ] Escrever o ADR 0002 (lote em janela × evento)
 
 ---
 
@@ -110,13 +100,11 @@ docs/
 
 **Resultado:** precisão, recall e matriz de confusão de uma execução.
 
-- [ ] ✍️ Calcular precisão e recall à mão num exemplo de 10 contas
+- [ ] Calcular precisão e recall à mão num exemplo de 10 contas
 - [ ] Job que compara os alertas com o `ground_truth`, com recall geral e por papel
 - [ ] Calibrar pesos e limiar com um grupo de seeds
 - [ ] Medir o resultado final com **outras** seeds
-- [ ] ✍️ Escrever o ADR 0003 (pesos e limiar)
-
-**Sei explicar:** num banco, o que é pior, falso positivo ou falso negativo? Por que não posso medir com as mesmas seeds que usei para calibrar?
+- [ ] Escrever o ADR 0003 (pesos e limiar)
 
 ---
 
@@ -125,10 +113,8 @@ docs/
 **Resultado:** `GET /alertas` e `GET /contas/{id}/rede` funcionando e documentados.
 
 - [ ] Listar alertas, com paginação e filtro por score
-- [ ] ✍️ Rede de uma conta (nós e arestas), com limite de tamanho
+- [ ] Rede de uma conta (nós e arestas), com limite de tamanho
 - [ ] Testes de integração, incluindo conta que não existe
-
-**Sei explicar:** por que limitar o tamanho da rede? Por que a API é só de leitura?
 
 ---
 
@@ -141,8 +127,6 @@ docs/
 - [ ] Mostrar o motivo do alerta: cada sinal e quanto ele pesou
 - [ ] Estados de carregando, vazio e erro
 
-**Sei explicar:** o que o analista precisa ver para decidir se é fraude?
-
 ---
 
 ## Fase 8: Fechamento
@@ -152,7 +136,6 @@ docs/
 - [ ] README com métricas reais, imagens e como rodar
 - [ ] Seção de limitações: dados sintéticos, o que o detector não pega
 - [ ] Testar o passo a passo a partir de um clone limpo
-- [ ] ✍️ Apresentar o projeto em voz alta em 3 minutos
 
 ---
 

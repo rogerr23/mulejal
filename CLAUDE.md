@@ -9,7 +9,7 @@ Detector de redes de contas laranja em transações Pix, com dados sintéticos. 
 - `docs/modelo-de-dados.md`: tabelas e formato do evento
 - `docs/detector.md`: sinais, score e avaliação
 - `docs/adr/`: decisões de arquitetura
-- `docs/como-trabalhar.md`: rotina do Roger, arquivo local fora do Git (não precisa ler para codar)
+- `docs/como-trabalhar.md`: arquivo local, fora do Git, com a rotina do Roger e **as tarefas que ele mesmo escreve**, por fase
 
 No início de uma tarefa, leia o roadmap e só o doc da fase atual.
 
@@ -31,7 +31,7 @@ No início de uma tarefa, leia o roadmap e só o doc da fase atual.
 - Antes de codar, mostre um plano curto: o que muda, em quais arquivos e por quê. Espere o ok.
 - Uma tarefa do roadmap por vez. Não adiante a próxima fase.
 - Quando aparecer um conceito novo (offset, consumer group, janela deslizante, recall), explique em poucas linhas com um exemplo do próprio Mulejal.
-- Tarefas marcadas com ✍️ no roadmap são do Roger. Dê dicas, faça perguntas e revise, mas só escreva a solução se ele pedir.
+- Antes de começar uma tarefa, veja em `docs/como-trabalhar.md` se ela é do Roger. Se o arquivo não existir, pergunte. Nas tarefas dele, dê dicas, faça perguntas e revise, mas só escreva a solução se ele pedir.
 - Se houver mais de um caminho razoável, mostre as opções com os prós e contras e deixe ele escolher.
 - Se um doc e o código discordarem, avise. Não escolha um lado em silêncio.
 - Não adicione dependência nem item "Fora do MVP" sem perguntar.
