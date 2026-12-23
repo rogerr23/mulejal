@@ -30,8 +30,8 @@ Gerador sintético ──▶ Redpanda (Kafka) ──▶ Consumer ──▶ Postg
 
 - Dinheiro sempre em **centavos (int)**, nunca float.
 - Idempotência pelo **`end_to_end_id`** (`UNIQUE` + `ON CONFLICT DO NOTHING`).
-- CPF sai do gerador já em **HMAC**, com a chave no `.env`, fora do Git.
-- Logs em JSON, com CPF e chave Pix mascarados.
+- Do gerador só saem o **HMAC** do CPF e a versão mascarada, com a chave no `.env`, fora do Git.
+- Logs em JSON, sem CPF completo.
 - **O detector nunca lê `ground_truth`**: só a avaliação lê o gabarito.
 - **Seed fixa** no gerador, para os resultados serem reproduzíveis.
 

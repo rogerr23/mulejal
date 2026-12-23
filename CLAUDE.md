@@ -18,8 +18,8 @@ No início de uma tarefa, leia o roadmap e só o doc da fase atual.
 1. Dinheiro sempre em centavos, `int` no Python e `BIGINT` no Postgres. Nunca `float`.
 2. Idempotência pelo `end_to_end_id`: `UNIQUE` + `ON CONFLICT DO NOTHING`.
 3. O offset do Kafka só é confirmado **depois** do commit no Postgres.
-4. O detector e a API **nunca** leem `ground_truth`. O gerador escreve; só a avaliação lê.
-5. O CPF sai do gerador já em HMAC. A chave fica no `.env`, que nunca vai para o Git.
+4. O detector e a API **nunca** leem `ground_truth`. O gerador cria, a carga grava e só a avaliação lê.
+5. Do gerador só saem o HMAC do CPF e a versão mascarada (`cpf_masked`), nunca o CPF completo. A chave fica no `.env`, que nunca vai para o Git.
 6. Nenhum CPF ou chave Pix completo em log. Logs em JSON.
 7. Mesma seed, mesmos dados: nada de `now()`, `uuid4()` ou `random` global no gerador.
 8. O detector usa o horário da transação (`occurred_at`), nunca o relógio da máquina.

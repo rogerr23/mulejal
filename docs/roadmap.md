@@ -17,7 +17,7 @@ A avaliação vem antes da API e do front de propósito: primeiro provo que o de
 **Resultado:** um comando sobe o Postgres e outro roda os testes.
 
 - [x] Iniciar o Git, com `.gitignore` e `.env.example`
-- [ ] Revisar `docs/modelo-de-dados.md` e `docs/detector.md`
+- [x] Revisar `docs/modelo-de-dados.md` e `docs/detector.md`
 - [ ] Criar a estrutura de pastas (abaixo)
 - [ ] Configurar as dependências, o lint e o pytest (sugestão: `uv` e `ruff`)
 - [ ] `docker-compose.yml` só com Postgres (o Redpanda entra na fase 3)
@@ -29,8 +29,8 @@ Estrutura proposta:
 ```
 backend/
   src/mulejal/
-    generator/    # cria dados e publica
-    ingestion/    # consumer Kafka → Postgres
+    generator/    # cria dados em arquivos
+    ingestion/    # carga dos arquivos e consumer Kafka → Postgres
     detector/     # grafo, sinais e score
     evaluation/   # alertas × ground_truth
     api/          # FastAPI
@@ -49,7 +49,7 @@ docs/
 
 **Resultado:** as migrations criam o banco do zero.
 
-- [ ] Fechar as decisões abertas do `docs/modelo-de-dados.md`
+- [x] Fechar as decisões abertas do `docs/modelo-de-dados.md` (feito na fase 0)
 - [ ] Modelos SQLAlchemy e primeira migration do Alembic
 - [ ] ✍️ Teste: inserir o mesmo `end_to_end_id` duas vezes resulta em uma linha
 - [ ] ✍️ Revisar o ADR 0001 (idempotência) e aceitar ou mudar
@@ -60,7 +60,7 @@ docs/
 
 ## Fase 2: Gerador sintético
 
-**Resultado:** um comando gera clientes, contas e transações, com redes laranja plantadas. Ainda sem Kafka: a saída vai para um arquivo.
+**Resultado:** um comando gera clientes, contas e transações, com redes laranja plantadas. Ainda sem banco nem Kafka: a saída vai para arquivos em `data/`.
 
 - [ ] Clientes e contas, com CPF em HMAC
 - [ ] Transações normais entre contas
@@ -76,10 +76,11 @@ docs/
 
 ## Fase 3: Ingestão com Kafka
 
-**Resultado:** o gerador publica, o consumer grava, e reprocessar o tópico inteiro não duplica nada.
+**Resultado:** a carga publica, o consumer grava, e reprocessar o tópico inteiro não duplica nada.
 
 - [ ] Redpanda no `docker-compose.yml`
-- [ ] Publicar em `mulejal.pix.transactions`, com a conta pagadora como chave
+- [ ] Comando de carga: grava clientes, contas e `ground_truth` no Postgres, antes de publicar
+- [ ] Publicar as transações do arquivo em `mulejal.pix.transactions`, com a conta pagadora como chave
 - [ ] ✍️ Consumer: gravar no Postgres e só depois confirmar o offset
 - [ ] Definir o que acontece com uma mensagem inválida
 - [ ] Logs em JSON com dados mascarados
@@ -110,7 +111,7 @@ docs/
 **Resultado:** precisão, recall e matriz de confusão de uma execução.
 
 - [ ] ✍️ Calcular precisão e recall à mão num exemplo de 10 contas
-- [ ] Job que compara os alertas com o `ground_truth`
+- [ ] Job que compara os alertas com o `ground_truth`, com recall geral e por papel
 - [ ] Calibrar pesos e limiar com um grupo de seeds
 - [ ] Medir o resultado final com **outras** seeds
 - [ ] ✍️ Escrever o ADR 0003 (pesos e limiar)

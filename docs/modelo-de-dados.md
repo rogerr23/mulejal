@@ -1,6 +1,6 @@
 # Modelo de dados
 
-> **Status: proposta.** Revisar na fase 0 e fechar as decisões abertas na fase 1.
+> **Status: revisado na fase 0.** As decisões estão no fim do documento.
 
 ## Visão geral
 
@@ -17,12 +17,12 @@ customers 1──N accounts 1──N transactions (como pagadora ou recebedora)
 
 | Tabela | Escreve | Lê |
 |---|---|---|
-| `customers`, `accounts` | Gerador | Detector, API |
+| `customers`, `accounts` | Comando de carga | Detector, API |
 | `transactions` | Consumer | Detector, API |
 | `detection_runs`, `alerts`, `alert_accounts` | Detector | API, avaliação |
-| `ground_truth` | Gerador | **Só a avaliação** |
+| `ground_truth` | Comando de carga | **Só a avaliação** |
 
-O diagrama só mostra transações passando pelo Kafka. A proposta é o gerador gravar clientes e contas direto no Postgres, **antes** de publicar, porque o detector precisa da data de abertura da conta.
+O gerador só escreve arquivos. O comando de carga lê esses arquivos, grava clientes, contas e gabarito no Postgres e só **depois** publica as transações no Kafka, porque a chave estrangeira recusa um Pix de conta que ainda não existe.
 
 ## Tabelas
 
@@ -31,6 +31,7 @@ O diagrama só mostra transações passando pelo Kafka. A proposta é o gerador 
 |---|---|---|
 | `id` | UUID | Gerado a partir da seed |
 | `cpf_hmac` | CHAR(64) | `UNIQUE`. HMAC-SHA256 em hexadecimal |
+| `cpf_masked` | CHAR(14) | `***.456.789-**`. Só para exibir; pode repetir |
 
 ### `accounts`
 | Coluna | Tipo | Observação |
@@ -102,12 +103,11 @@ Tópico `mulejal.pix.transactions`, chave = `payer_account_id`.
 
 O `end_to_end_id` imita o formato do Pix, com 32 caracteres: `E` + 8 dígitos da instituição + data e hora `AAAAMMDDHHmm` + 11 caracteres. O `99999999` é um código fictício.
 
-## Decisões abertas
+## Decisões fechadas
 
-1. **Como o analista vê o CPF?** O diagrama pede "CPF mascarado" na tela, mas do gerador só sai o HMAC, e dele não dá para recuperar o CPF.
-   - a) O gerador grava também `cpf_masked` (`***.456.789-**`). *Sugestão: é o que uma tela real mostraria.*
-   - b) A tela mostra só um identificador da conta.
-2. **A chave Pix entra no MVP?** O README pede para mascará-la nos logs, mas nenhum sinal usa. *Sugestão: deixar fora do evento e guardar só o que o sistema precisa.*
-3. **Como impedir o detector de ler `ground_truth`?**
-   - a) Só um teste automatizado. *Sugestão para o MVP.*
-   - b) Também um usuário do Postgres sem permissão na tabela. Mais forte, mais configuração.
+- **Uma seed por vez no banco.** Antes de carregar outra seed, as tabelas são esvaziadas. Misturar seeds faria o `ON CONFLICT` descartar Pix válidos com o mesmo `end_to_end_id` e o detector analisar dois bancos como se fossem um. Os dados podem ser apagados porque a seed os recria; o resultado (seed, parâmetros, precisão e recall) é salvo em arquivo antes. O tópico do Kafka também guarda a seed anterior: a fase 5 define se ele é limpo junto ou se a avaliação carrega direto do arquivo.
+- **CPF na tela: mascarado.** O gerador grava o `cpf_hmac`, para o sistema saber que é a mesma pessoa, e o `cpf_masked`, para o analista ler. O CPF completo nunca sai do gerador.
+- **Chave Pix: fora do MVP.** Nenhum sinal usa, e as contas já têm ID. Se voltar, entra como coluna que aceita vazio e `schema_version` 2 no evento.
+- **Proteção do `ground_truth`: teste automatizado.** O teste roda o detector e falha se alguma consulta citar a tabela. A API ganha a mesma verificação na fase 6. Um usuário do Postgres sem permissão na tabela fica para depois do MVP.
+- **Saída do gerador: tudo em arquivo.** Quatro arquivos JSONL em `data/`: clientes, contas, transações e gabarito. O gerador não conhece Postgres nem Kafka, o teste da seed só compara arquivos, e dá para repetir a carga sem gerar de novo.
+- **Volume por seed: 5 mil contas, 30 dias e 1% de laranjas.** São cerca de 50 laranjas e 150 mil Pix. São parâmetros do gerador, e os testes usam um volume menor. Laranjas demais inflariam a precisão. Num banco real a proporção deve ser ainda menor, e isso vai nas limitações do README.
