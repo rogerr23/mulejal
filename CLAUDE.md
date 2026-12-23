@@ -46,6 +46,7 @@ No início de uma tarefa, leia o roadmap e só o doc da fase atual.
 
 - Código, tabelas, branches e commits em inglês. Docs em português. As rotas seguem o diagrama: `/alertas`, `/contas/{id}/rede`.
 - Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`) e branches em kebab-case.
+- Um módulo de `mulejal` não importa o outro; só o `db` é compartilhado, e o `generator` não usa nem ele. Eles conversam pelos dados (arquivos, Kafka e Postgres).
 - Type hints em tudo. Regra de negócio em função pura, separada de banco e Kafka.
 - Teste de integração usa Postgres e Redpanda reais via Testcontainers, sem mock.
 

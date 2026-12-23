@@ -18,13 +18,13 @@ A avaliação vem antes da API e do front de propósito: primeiro provo que o de
 
 - [x] Iniciar o Git, com `.gitignore` e `.env.example`
 - [x] Revisar `docs/modelo-de-dados.md` e `docs/detector.md`
-- [ ] Criar a estrutura de pastas (abaixo)
+- [x] Criar a estrutura de pastas do backend (abaixo)
 - [ ] Configurar as dependências, o lint e o pytest (sugestão: `uv` e `ruff`)
 - [ ] `docker-compose.yml` só com Postgres (o Redpanda entra na fase 3)
 - [ ] CI no GitHub Actions rodando lint e testes
 - [ ] Preencher "Comandos" no `CLAUDE.md` e linkar os docs no `README.md`
 
-Estrutura proposta:
+Estrutura (`migrations/` nasce na fase 1, com o Alembic, e `frontend/` na fase 7, com o Vite):
 
 ```
 backend/
@@ -122,6 +122,7 @@ docs/
 
 **Resultado:** o analista abre um alerta e vê a rede.
 
+- [ ] Criar o projeto com Vite e definir as pastas seguindo os padrões do React
 - [ ] Lista de alertas (TanStack Query)
 - [ ] Grafo da rede (Cytoscape.js), com a conta suspeita em destaque
 - [ ] Mostrar o motivo do alerta: cada sinal e quanto ele pesou
