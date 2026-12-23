@@ -1,0 +1,25 @@
+name: mulejal
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      # Vêm do .env. O ":?" para tudo com um aviso se a variável faltar.
+      POSTGRES_USER: ${POSTGRES_USER:?defina no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina no .env}
+    ports:
+      # 127.0.0.1: só esta máquina acessa o banco, não a rede.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Os dados ficam no volume e sobrevivem ao container.
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      # Diz quando o banco aceita conexões, não só quando o container ligou.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres_data:

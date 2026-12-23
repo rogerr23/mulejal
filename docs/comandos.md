@@ -2,6 +2,42 @@
 
 Só entra aqui o que já funciona. Cada fase acrescenta os seus.
 
+## Primeira vez
+
+Rode da raiz do projeto.
+
+```bash
+# Cria o seu .env a partir do exemplo. Só uma vez: rodar de novo apaga o que você preencheu
+cp .env.example .env
+
+# Gera uma chave aleatória. Cole o resultado em CPF_HMAC_KEY, no .env
+openssl rand -hex 32
+```
+
+## Banco de dados
+
+Rode da raiz do projeto, com o Docker Desktop aberto.
+
+```bash
+# Sobe o Postgres em segundo plano e espera até ele aceitar conexões
+docker compose up -d --wait
+
+# Mostra se o banco está rodando e saudável ("healthy")
+docker compose ps
+
+# Mostra os logs do Postgres. Útil quando ele não sobe
+docker compose logs postgres
+
+# Abre o terminal do banco para rodar SQL. Para sair, digite \q
+docker compose exec postgres psql -U mulejal -d mulejal
+
+# Desliga o Postgres. Os dados continuam guardados
+docker compose down
+
+# CUIDADO: desliga e APAGA todos os dados do banco
+docker compose down -v
+```
+
 ## Backend
 
 Rode de dentro da pasta `backend/`.

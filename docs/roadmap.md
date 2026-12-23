@@ -20,9 +20,9 @@ A avaliação vem antes da API e do front de propósito: primeiro provo que o de
 - [x] Revisar `docs/modelo-de-dados.md` e `docs/detector.md`
 - [x] Criar a estrutura de pastas do backend (abaixo)
 - [x] Configurar as dependências, o lint e o pytest (com `uv` e `ruff`)
-- [ ] `docker-compose.yml` só com Postgres (o Redpanda entra na fase 3)
+- [x] `docker-compose.yml` só com Postgres (o Redpanda entra na fase 3)
 - [ ] CI no GitHub Actions rodando lint e testes
-- [ ] Completar `docs/comandos.md` com o banco e linkar os docs no `README.md`
+- [ ] Linkar os docs no `README.md`
 
 Estrutura (`migrations/` nasce na fase 1, com o Alembic, e `frontend/` na fase 7, com o Vite):
 
