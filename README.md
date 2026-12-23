@@ -26,6 +26,26 @@ Gerador sintético ──▶ Redpanda (Kafka) ──▶ Consumer ──▶ Postg
 4. **Analista**: uma API e um front para listar os alertas e visualizar a rede suspeita.
 5. **Avaliação**: um job separado que compara os alertas com o gabarito.
 
+## Como rodar
+
+Você precisa do [Docker](https://docs.docker.com/get-started/get-docker/) e do [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+git clone https://github.com/rogerr23/mulejal.git
+cd mulejal
+
+# Cria a configuração local e sobe o Postgres
+cp .env.example .env
+docker compose up -d --wait
+
+# Instala o backend e confere o código
+cd backend
+uv sync
+uv run ruff check
+```
+
+O projeto está em construção: por enquanto, isso sobe o banco e prepara o backend. O que já está pronto e o que falta está no [roadmap](docs/roadmap.md).
+
 ## Regras do projeto
 
 - Dinheiro sempre em **centavos (int)**, nunca float.
@@ -42,3 +62,11 @@ Gerador sintético ──▶ Redpanda (Kafka) ──▶ Consumer ──▶ Postg
 - **Detecção:** NetworkX
 - **Testes:** pytest + Testcontainers
 - **Front:** React + TypeScript + Vite, TanStack Query, Cytoscape.js
+
+## Documentação
+
+- [Roadmap](docs/roadmap.md): fases, tarefas e onde o projeto está
+- [Modelo de dados](docs/modelo-de-dados.md): tabelas e formato do evento
+- [Regras do detector](docs/detector.md): sinais, score e avaliação
+- [Decisões de arquitetura](docs/adr/README.md): o que foi escolhido e por quê
+- [Comandos](docs/comandos.md): comandos do dia a dia, explicados

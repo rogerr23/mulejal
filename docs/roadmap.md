@@ -22,7 +22,7 @@ A avaliação vem antes da API e do front de propósito: primeiro provo que o de
 - [x] Configurar as dependências, o lint e o pytest (com `uv` e `ruff`)
 - [x] `docker-compose.yml` só com Postgres (o Redpanda entra na fase 3)
 - [x] CI no GitHub Actions rodando lint (os testes entram na fase 1)
-- [ ] Linkar os docs no `README.md`
+- [x] Linkar os docs no `README.md`, com um "Como rodar"
 
 Estrutura (`migrations/` nasce na fase 1, com o Alembic, e `frontend/` na fase 7, com o Vite):
 
