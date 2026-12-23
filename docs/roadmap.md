@@ -1,6 +1,6 @@
 # Roadmap do MVP
 
-**Fase atual: 0 (Base do projeto)**
+**Fase atual: 1 (Modelo de dados)**
 
 Cada fase termina com algo que dá para rodar e mostrar.
 
@@ -65,7 +65,7 @@ docs/
 - [ ] Plantar uma rede: fan-in → fan-out
 - [ ] Plantar cadeias em camadas e contas recém-abertas
 - [ ] Gravar o `ground_truth`
-- [ ] Teste: mesma seed gera exatamente a mesma saída
+- [ ] Teste: mesma seed gera exatamente a mesma saída (com uma chave de HMAC fixa, porque ela muda o `cpf_hmac`)
 
 ---
 
@@ -113,6 +113,7 @@ docs/
 
 **Resultado:** `GET /alertas` e `GET /contas/{id}/rede` funcionando e documentados.
 
+- [ ] Decidir qual execução e qual janela `/contas/{id}/rede` mostra
 - [ ] Listar alertas, com paginação e filtro por score
 - [ ] Rede de uma conta (nós e arestas), com limite de tamanho
 - [ ] Testes de integração, incluindo conta que não existe
