@@ -9,6 +9,7 @@ Detector de redes de contas laranja em transações Pix, com dados sintéticos. 
 - `docs/modelo-de-dados.md`: tabelas e formato do evento
 - `docs/detector.md`: sinais, score e avaliação
 - `docs/adr/`: decisões de arquitetura
+- `docs/comandos.md`: comandos do dia a dia
 - `docs/como-trabalhar.md`: arquivo local, fora do Git, com a rotina do Roger e **as tarefas que ele mesmo escreve**, por fase
 
 No início de uma tarefa, leia o roadmap e só o doc da fase atual.
@@ -60,4 +61,4 @@ No início de uma tarefa, leia o roadmap e só o doc da fase atual.
 
 ## Comandos
 
-Ainda não existem. Preencher na fase 0: subir o ambiente, rodar testes, lint e migrations.
+Ficam em `docs/comandos.md`, cada um com um comentário. Comando novo entra lá na mesma tarefa que o cria.
