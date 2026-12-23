@@ -21,7 +21,7 @@ A avaliação vem antes da API e do front de propósito: primeiro provo que o de
 - [x] Criar a estrutura de pastas do backend (abaixo)
 - [x] Configurar as dependências, o lint e o pytest (com `uv` e `ruff`)
 - [x] `docker-compose.yml` só com Postgres (o Redpanda entra na fase 3)
-- [ ] CI no GitHub Actions rodando lint e testes
+- [x] CI no GitHub Actions rodando lint (os testes entram na fase 1)
 - [ ] Linkar os docs no `README.md`
 
 Estrutura (`migrations/` nasce na fase 1, com o Alembic, e `frontend/` na fase 7, com o Vite):
@@ -50,6 +50,7 @@ docs/
 - [x] Fechar as decisões abertas do `docs/modelo-de-dados.md` (feito na fase 0)
 - [ ] Modelos SQLAlchemy e primeira migration do Alembic
 - [ ] Teste: inserir o mesmo `end_to_end_id` duas vezes resulta em uma linha
+- [ ] Rodar o `pytest` no CI, junto com o primeiro teste
 - [ ] Revisar o ADR 0001 (idempotência) e aceitar ou mudar
 
 ---

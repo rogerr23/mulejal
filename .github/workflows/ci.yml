@@ -1,0 +1,35 @@
+name: CI
+
+# Quando roda: a cada push na main e em todo pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# O CI só precisa ler o código.
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      # Baixa o código do repositório para a máquina do GitHub.
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      # --locked: falha se o uv.lock não combinar com o pyproject.toml.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check
+
+      # --check: só confere a formatação, não altera nada.
+      - name: Check formatting
+        run: uv run ruff format --check
