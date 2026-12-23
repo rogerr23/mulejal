@@ -1,0 +1,27 @@
+# Segredos: só o .env.example vai para o Git
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Front
+node_modules/
+dist/
+
+# Dados gerados (a seed recria)
+/data/
+
+# Notas pessoais
+/docs/como-trabalhar.md
+
+# Máquina local
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
