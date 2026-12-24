@@ -48,7 +48,7 @@ docs/
 **Resultado:** as migrations criam o banco do zero.
 
 - [x] Fechar as decisões abertas do `docs/modelo-de-dados.md` (feito na fase 0)
-- [ ] Modelos SQLAlchemy e primeira migration do Alembic
+- [x] Modelos SQLAlchemy e primeira migration do Alembic
 - [ ] Teste: inserir o mesmo `end_to_end_id` duas vezes resulta em uma linha
 - [ ] Rodar o `pytest` no CI, junto com o primeiro teste
 - [ ] Revisar o ADR 0001 (idempotência) e aceitar ou mudar

@@ -67,6 +67,31 @@ uv run pytest -k score
 
 `uv run` executa o comando dentro do ambiente do projeto, sem precisar ativar o `.venv`.
 
+### Migrations
+
+Também de dentro de `backend/`, com o `.env` criado e o Postgres rodando.
+
+```bash
+# Cria ou atualiza as tabelas até a última versão
+uv run alembic upgrade head
+
+# Mostra em qual versão o banco está
+uv run alembic current
+
+# Lista todas as migrations
+uv run alembic history
+
+# Cria uma migration comparando os modelos com o banco. É um rascunho: leia antes de aplicar
+uv run alembic revision --autogenerate -m "describe the change"
+
+# Falha se os modelos e o banco estiverem diferentes
+# Atenção: não percebe mudança em CHECK, e o --autogenerate também não. Nesse caso, escreva a migration à mão
+uv run alembic check
+
+# CUIDADO: desfaz a última migration. Apaga as tabelas que ela criou, com os dados
+uv run alembic downgrade -1
+```
+
 ### Dependências
 
 ```bash

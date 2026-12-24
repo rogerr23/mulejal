@@ -3,7 +3,12 @@ name = "mulejal"
 version = "0.1.0"
 description = "Detects mule account networks in synthetic Pix transactions"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+]
 
 [build-system]
 requires = ["hatchling"]

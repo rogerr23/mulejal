@@ -24,6 +24,25 @@ customers 1──N accounts 1──N transactions (como pagadora ou recebedora)
 
 O gerador só escreve arquivos. O comando de carga lê esses arquivos, grava clientes, contas e gabarito no Postgres e só **depois** publica as transações no Kafka, porque a chave estrangeira recusa um Pix de conta que ainda não existe.
 
+## Glossário
+
+Os nomes ficam em inglês no código e no banco.
+
+| Nome | Significado |
+|---|---|
+| `customers` / `accounts` | Clientes / contas |
+| `payer` / `payee` | Quem paga / quem recebe |
+| `amount_cents` | Valor em centavos: R$ 150,00 = `15000` |
+| `opened_at` | Quando a conta foi aberta |
+| `occurred_at` / `ingested_at` | Quando o Pix aconteceu / quando foi gravado no banco |
+| `end_to_end_id` | Identificador único do Pix. O nome vem do próprio Pix |
+| `cpf_hmac` / `cpf_masked` | Código que identifica o CPF sem revelá-lo / CPF mascarado, para exibir |
+| `detection_runs` | Execuções do detector |
+| `alerts` / `signals` | Alertas / sinais que levaram ao alerta |
+| `ground_truth` | Gabarito: quais contas são laranja de verdade |
+| `network` / `role` | Rede plantada / papel da conta nela |
+| `collector` / `layer` / `cash_out` | Conta que recebe / que repassa / por onde o dinheiro sai |
+
 ## Tabelas
 
 ### `customers`
@@ -46,7 +65,7 @@ O gerador só escreve arquivos. O comando de carga lê esses arquivos, grava cli
 | `id` | BIGINT | Identity |
 | `end_to_end_id` | CHAR(32) | `UNIQUE`: é a idempotência |
 | `payer_account_id` | UUID | FK |
-| `payee_account_id` | UUID | FK, diferente da pagadora |
+| `payee_account_id` | UUID | FK, diferente da pagadora, com `CHECK` |
 | `amount_cents` | BIGINT | `CHECK (amount_cents > 0)` |
 | `occurred_at` | TIMESTAMPTZ | Quando o Pix aconteceu. Indexada |
 | `ingested_at` | TIMESTAMPTZ | Quando o consumer gravou |
@@ -69,7 +88,7 @@ Uma linha por execução do detector. Permite comparar duas calibrações sobre 
 | `id` | BIGINT | Identity |
 | `run_id` | BIGINT | FK |
 | `account_id` | UUID | FK. `UNIQUE (run_id, account_id)` |
-| `score` | SMALLINT | 0 a 100 |
+| `score` | SMALLINT | 0 a 100, com `CHECK` |
 | `signals` | JSONB | Quais sinais dispararam e com que valor |
 | `window_start`, `window_end` | TIMESTAMPTZ | Janela de maior score da conta |
 
@@ -84,7 +103,7 @@ Uma linha por execução do detector. Permite comparar duas calibrações sobre 
 |---|---|---|
 | `account_id` | UUID | PK e FK. Só contas laranja; vítimas não entram |
 | `network_id` | INTEGER | Qual rede plantada |
-| `role` | TEXT | `collector`, `layer` ou `cash_out` |
+| `role` | TEXT | `collector`, `layer` ou `cash_out`, com `CHECK` |
 
 ## Evento no Kafka
 
@@ -111,3 +130,5 @@ O `end_to_end_id` imita o formato do Pix, com 32 caracteres: `E` + 8 dígitos da
 - **Proteção do `ground_truth`: teste automatizado.** O teste roda o detector e falha se alguma consulta citar a tabela. A API ganha a mesma verificação na fase 6. Um usuário do Postgres sem permissão na tabela fica para depois do MVP.
 - **Saída do gerador: tudo em arquivo.** Quatro arquivos JSONL em `data/`: clientes, contas, transações e gabarito. O gerador não conhece Postgres nem Kafka, o teste da seed só compara arquivos, e dá para repetir a carga sem gerar de novo.
 - **Volume por seed: 5 mil contas, 30 dias e 1% de laranjas.** São cerca de 50 laranjas e 150 mil Pix. São parâmetros do gerador, e os testes usam um volume menor. Laranjas demais inflariam a precisão. Num banco real a proporção deve ser ainda menor, e isso vai nas limitações do README.
+- **Centavos em inteiro, não `Decimal`.** Os dois são exatos. O sistema só soma e compara valores, e o inteiro passa igual por Python, JSON, Kafka e Postgres. Com juros ou câmbio, `Decimal` seria melhor.
+- **Driver `asyncpg` e configuração com `pydantic-settings`.** O `asyncpg` combina com o SQLAlchemy async e o FastAPI. O `pydantic-settings` lê o `.env` e avisa se faltar uma variável.
